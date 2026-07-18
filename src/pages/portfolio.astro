@@ -1,0 +1,397 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ScrollReveal from "../components/ScrollReveal.astro";
+
+---
+
+<BaseLayout title="Portfólio" description="Conheça alguns dos projetos que desenvolvi.">
+  <section class="page-hero">
+    <div class="container">
+      <ScrollReveal>
+        <span class="page-comment">// Trabalhos realizados</span>
+        <div class="page-header-row">
+          <h1 class="page-title">Portfólio</h1>
+          <button class="admin-toggle" id="admin-toggle" aria-label="Alternar modo administrador" title="Modo administrador">[ admin ]</button>
+        </div>
+        <p class="page-sub">Projetos reais que entregam resultado. Cada trabalho feito com dedicação.</p>
+      </ScrollReveal>
+    </div>
+  </section>
+
+  <section class="portfolio-section">
+    <div class="container">
+      <div class="admin-panel" id="admin-panel" hidden>
+        <div class="admin-header">
+          <span class="admin-comment">// Adicionar projeto</span>
+        </div>
+        <form class="admin-form" id="admin-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="item-title">titulo</label>
+              <input type="text" id="item-title" required placeholder="Nome do projeto" />
+            </div>
+            <div class="form-group">
+              <label for="item-category">categoria</label>
+              <select id="item-category" required>
+                <option value="">Selecione</option>
+                <option value="Landing Page">Landing Page</option>
+                <option value="Cardápio Digital">Cardápio Digital</option>
+                <option value="Agendamento">Agendamento</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="item-image">url da imagem</label>
+            <input type="url" id="item-image" required placeholder="https://...jpg" />
+          </div>
+          <div class="form-group">
+            <label for="item-resumo">resumo</label>
+            <textarea id="item-resumo" required placeholder="Breve descrição do projeto..." rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="item-url">url do projeto</label>
+            <input type="url" id="item-url" required placeholder="https://meuprojeto.com" />
+          </div>
+          <button type="submit" class="admin-btn">adicionar →</button>
+        </form>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Filtrar por categoria">
+        <button class="filter active" role="tab" aria-selected="true" data-filter="all">todos</button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="Landing Page">landing-page</button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="Cardápio Digital">cardapio</button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="Agendamento">agendamento</button>
+      </div>
+
+      <div class="grid" id="portfolio-grid">
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon">∅</span>
+          <p class="empty-text">Nenhum projeto no portfólio ainda.</p>
+          <p class="empty-hint">Use o modo admin para adicionar seus projetos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<script>
+  const STORAGE_KEY = "portfolio-items";
+  const ADMIN_PASSWORD = "admin";
+
+  let items = [];
+  let isAdmin = false;
+
+  const grid = document.getElementById("portfolio-grid");
+  const emptyState = document.getElementById("empty-state");
+  const adminToggle = document.getElementById("admin-toggle");
+  const adminPanel = document.getElementById("admin-panel");
+  const adminForm = document.getElementById("admin-form");
+
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function loadItems() {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      items = stored ? JSON.parse(stored) : [];
+    } catch {
+      items = [];
+    }
+  }
+
+  function saveItems() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  }
+
+  function renderItems(filter) {
+    const existing = grid.querySelectorAll(".item");
+    existing.forEach((el) => el.remove());
+
+    const filtered = filter && filter !== "all"
+      ? items.filter((i) => i.category === filter)
+      : items;
+
+    if (filtered.length === 0) {
+      emptyState.style.display = "";
+      return;
+    }
+    emptyState.style.display = "none";
+
+    filtered.forEach((item, i) => {
+      const div = document.createElement("div");
+      div.className = "item";
+      div.dataset.category = item.category;
+      div.style.animation = `fadeIn 0.4s var(--ease-out-expo) ${i * 80}ms both`;
+      const deleteBtn = isAdmin
+        ? `<button class="delete-btn" data-id="${item.id}" aria-label="Remover projeto">[ remover ]</button>`
+        : "";
+      div.innerHTML = `
+        <article class="list-item">
+          <a href="/projeto?id=${item.id}" class="list-link">
+            <div class="list-info">
+              <span class="list-meta">// ${escapeHtml(item.category)}</span>
+              <h3 class="list-title">${escapeHtml(item.title)}</h3>
+              <p class="list-resumo">${escapeHtml(item.resumo || "")}</p>
+            </div>
+            <span class="list-action">ver projeto →</span>
+          </a>
+          ${deleteBtn}
+        </article>
+      `;
+      grid.appendChild(div);
+    });
+
+    document.querySelectorAll(".delete-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!isAdmin) {
+          const pwd = prompt("Senha de administrador:");
+          if (pwd !== ADMIN_PASSWORD) return;
+        }
+        const id = btn.getAttribute("data-id");
+        items = items.filter((i) => i.id !== id);
+        saveItems();
+        const activeFilter = document.querySelector(".filter.active");
+        renderItems(activeFilter?.getAttribute("data-filter") || "all");
+      });
+    });
+  }
+
+  function toggleAdmin() {
+    if (isAdmin) {
+      isAdmin = false;
+      adminPanel.hidden = true;
+      adminToggle.classList.remove("active");
+      const activeFilter = document.querySelector(".filter.active");
+      renderItems(activeFilter?.getAttribute("data-filter") || "all");
+      return;
+    }
+    const pwd = prompt("Senha de administrador:");
+    if (pwd === ADMIN_PASSWORD) {
+      isAdmin = true;
+      adminPanel.hidden = false;
+      adminToggle.classList.add("active");
+      const activeFilter = document.querySelector(".filter.active");
+      renderItems(activeFilter?.getAttribute("data-filter") || "all");
+    }
+  }
+
+  adminToggle.addEventListener("click", toggleAdmin);
+
+  adminForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = document.getElementById("item-title")["value"].trim();
+    const category = document.getElementById("item-category")["value"];
+    const image = document.getElementById("item-image")["value"].trim();
+    const resumo = document.getElementById("item-resumo")["value"].trim();
+    const url = document.getElementById("item-url")["value"].trim();
+    if (!title || !category || !image || !resumo || !url) return;
+
+    const id = Date.now().toString();
+    items.unshift({
+      id,
+      title,
+      category,
+      image,
+      resumo,
+      url,
+    });
+    saveItems();
+    window.location.href = `/projeto?id=${id}`;
+  });
+
+  const filters = document.querySelectorAll(".filter");
+  filters.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.getAttribute("data-filter");
+      filters.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderItems(filter);
+    });
+  });
+
+  loadItems();
+  renderItems("all");
+</script>
+
+<style is:global>
+  .page-hero { padding: 160px 0 80px; }
+  .page-comment { display: block; color: var(--ink-dim); font-size: 0.8125rem; margin-bottom: var(--space-md); }
+  .page-header-row { display: flex; align-items: center; gap: var(--space-lg); flex-wrap: wrap; }
+  .page-title { font-size: var(--text-display); font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+  .page-sub { font-size: 0.9375rem; color: var(--ink-muted); max-width: 560px; line-height: 1.8; margin-top: var(--space-md); }
+
+  .admin-toggle {
+    font-size: 0.75rem;
+    color: var(--ink-dim);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out-expo);
+    font-family: inherit;
+  }
+  .admin-toggle:hover { border-color: var(--amber); color: var(--amber); }
+  .admin-toggle.active { border-color: var(--amber); color: var(--amber); background: var(--amber-dim); }
+
+  .portfolio-section { padding: 0 0 var(--space-4xl); }
+
+  .admin-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--amber-dim);
+    border-radius: var(--radius-sm);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+  }
+  .admin-comment { display: block; color: var(--ink-dim); font-size: 0.8125rem; margin-bottom: var(--space-lg); }
+
+  .admin-form { display: flex; flex-direction: column; gap: var(--space-md); }
+  .admin-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+  .admin-form .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .admin-form label { font-size: 0.75rem; color: var(--green); }
+  .admin-form input,
+  .admin-form select,
+  .admin-form textarea {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s var(--ease-out-expo);
+  }
+  .admin-form textarea { resize: vertical; min-height: 80px; }
+  .admin-form input:focus,
+  .admin-form select:focus,
+  .admin-form textarea:focus { border-color: var(--amber); }
+  .admin-form select { cursor: pointer; }
+  .admin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    background: var(--amber);
+    color: var(--bg-deep);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    width: fit-content;
+    font-family: inherit;
+    transition: all 0.3s var(--ease-out-expo);
+  }
+  .admin-btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
+  .admin-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+  .filters { display: flex; gap: var(--space-sm); margin-bottom: var(--space-2xl); flex-wrap: wrap; }
+  .filter {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s var(--ease-out-expo);
+    cursor: pointer;
+    background: transparent;
+  }
+  .filter:hover { border-color: var(--blue); color: var(--blue); }
+  .filter.active { background: var(--blue); border-color: var(--blue); color: white; }
+  .filter:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: var(--space-4xl) var(--space-xl);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .empty-icon { display: block; font-size: 2rem; color: var(--ink-dim); margin-bottom: var(--space-md); }
+  .empty-text { color: var(--ink-muted); font-size: 0.9375rem; margin-bottom: var(--space-sm); }
+  .empty-hint { color: var(--ink-dim); font-size: 0.8125rem; }
+
+  .list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: all 0.3s var(--ease-out-expo);
+  }
+  .list-item:hover {
+    border-color: var(--blue);
+    transform: translateX(4px);
+  }
+  .list-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    text-decoration: none;
+    color: inherit;
+    gap: var(--space-md);
+  }
+  .list-link:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+  .list-info { display: flex; flex-direction: column; gap: 2px; }
+  .list-meta { font-size: 0.6875rem; color: var(--ink-dim); }
+  .list-title { font-size: 0.9375rem; font-weight: 600; color: var(--ink); }
+  .list-action {
+    color: var(--blue);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.3s var(--ease-out-expo);
+  }
+  .list-item:hover .list-action { opacity: 1; transform: translateX(0); }
+
+
+
+  .delete-btn {
+    background: oklch(0.55 0.22 30 / 0.15);
+    color: oklch(0.65 0.22 30);
+    border: 1px solid oklch(0.55 0.22 30 / 0.4);
+    border-radius: var(--radius-sm);
+    padding: 4px 8px;
+    font-size: 0.6875rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.3s var(--ease-out-expo);
+    white-space: nowrap;
+  }
+  .delete-btn:hover { background: oklch(0.55 0.22 30 / 0.3); }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .admin-form .form-row { grid-template-columns: 1fr; }
+  }
+</style>

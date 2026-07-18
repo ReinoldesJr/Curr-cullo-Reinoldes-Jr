@@ -1,0 +1,54 @@
+{
+  "updated_at": "2026-04-16",
+  "source": "Atualize este arquivo consultando as páginas oficiais dos provedores antes de usar em produção. Os valores abaixo são de referência e podem estar desatualizados.",
+  "references": {
+    "anthropic": "https://docs.claude.com/en/docs/about-claude/pricing",
+    "openrouter": "https://openrouter.ai/models",
+    "openai": "https://openai.com/api/pricing/"
+  },
+  "currency": "USD",
+  "unit": "per 1M tokens",
+  "pricing": {
+    "anthropic/claude-opus-4-6": {
+      "input_per_mtok": 15.00,
+      "output_per_mtok": 75.00,
+      "cache_write_per_mtok": 18.75,
+      "cache_read_per_mtok": 1.50
+    },
+    "anthropic/claude-sonnet-4-6": {
+      "input_per_mtok": 3.00,
+      "output_per_mtok": 15.00,
+      "cache_write_per_mtok": 3.75,
+      "cache_read_per_mtok": 0.30
+    },
+    "anthropic/claude-sonnet-4-20250514": {
+      "input_per_mtok": 3.00,
+      "output_per_mtok": 15.00,
+      "cache_write_per_mtok": 3.75,
+      "cache_read_per_mtok": 0.30
+    },
+    "anthropic/claude-haiku-4-5-20251001": {
+      "input_per_mtok": 1.00,
+      "output_per_mtok": 5.00,
+      "cache_write_per_mtok": 1.25,
+      "cache_read_per_mtok": 0.10
+    },
+    "minimax/minimax-m2-text-32k": {
+      "input_per_mtok": 0.30,
+      "output_per_mtok": 1.20
+    },
+    "deepseek/deepseek-v3": {
+      "input_per_mtok": 0.27,
+      "output_per_mtok": 1.10
+    },
+    "google/gemini-2.5-pro": {
+      "input_per_mtok": 1.25,
+      "output_per_mtok": 10.00
+    }
+  },
+  "notes": [
+    "Adicione o seu modelo aqui antes de que o cost-tracker registre 'unknown' nas execuções.",
+    "Se o provedor tiver preço dinâmico (ex: Anthropic Batch API com 50% de desconto), crie entrada separada: 'anthropic/claude-sonnet-4-6#batch'.",
+    "Cache pricing é opcional — omita se o modelo não suporta."
+  ]
+}

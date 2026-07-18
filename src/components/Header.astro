@@ -1,0 +1,185 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+---
+
+<header class="header" id="header">
+  <nav class="nav container" aria-label="Navegação principal">
+    <a href="/" class="logo" aria-label="ReinoldesJr - Início">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text">ReinoldesJr</span>
+      <span class="logo-bracket">]</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-list" id="nav-list" role="list">
+        <li><a href="/" class="nav-link">~/home</a></li>
+        <li><a href="/servicos" class="nav-link">~/servicos</a></li>
+        <li><a href="/portfolio" class="nav-link">~/portfolio</a></li>
+        <li><a href="/projetos" class="nav-link">~/projetos</a></li>
+        <li><a href="/sobre" class="nav-link">~/sobre</a></li>
+      </ul>
+      <ThemeToggle />
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.getElementById("header");
+  const hamburger = document.getElementById("hamburger");
+  const navList = document.getElementById("nav-list");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 60) {
+      header.classList.add("scrolled");
+    } else {
+      header.classList.remove("scrolled");
+    }
+  });
+
+  hamburger?.addEventListener("click", () => {
+    const expanded = hamburger.getAttribute("aria-expanded") === "true";
+    hamburger.setAttribute("aria-expanded", String(!expanded));
+    navList?.classList.toggle("open");
+    document.body.classList.toggle("nav-open");
+  });
+
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      hamburger?.setAttribute("aria-expanded", "false");
+      navList?.classList.remove("open");
+      document.body.classList.remove("nav-open");
+    });
+  });
+</script>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: var(--space-md) 0;
+    transition: background 0.4s var(--ease-out-expo);
+  }
+  .header.scrolled {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  .logo-bracket {
+    color: var(--ink-dim);
+    font-weight: 400;
+  }
+  .logo-text {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .logo:hover .logo-bracket {
+    color: var(--ink-muted);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    list-style: none;
+  }
+  .nav-link {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    transition: color 0.3s var(--ease-out-expo);
+    position: relative;
+    padding: 4px 0;
+  }
+  .nav-link::before {
+    content: "> ";
+    color: var(--ink-dim);
+    transition: color 0.3s var(--ease-out-expo);
+  }
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    color: var(--green);
+  }
+  .nav-link:hover::before,
+  .nav-link:focus-visible::before {
+    color: var(--green);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+    z-index: 101;
+  }
+  .hamburger-line {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: transform 0.3s var(--ease-out-expo), opacity 0.3s var(--ease-out-expo);
+  }
+  .hamburger[aria-expanded="true"] .hamburger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .hamburger[aria-expanded="true"] .hamburger-line:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger[aria-expanded="true"] .hamburger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  @media (max-width: 768px) {
+    .hamburger { display: flex; }
+    .nav-right :global(.theme-toggle) {
+      position: relative;
+      z-index: 102;
+    }
+    .nav-list {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: min(320px, 80vw);
+      height: 100vh;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-lg);
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      transition: right 0.5s var(--ease-out-expo);
+      z-index: 100;
+      padding-left: var(--space-2xl);
+    }
+    .nav-list.open { right: 0; }
+    .nav-link { font-size: 1rem; }
+  }
+</style>

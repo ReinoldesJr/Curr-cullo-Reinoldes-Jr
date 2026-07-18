@@ -1,0 +1,69 @@
+---
+export interface Props {
+  href?: string;
+  variant?: "primary" | "ghost";
+  as?: "a" | "button";
+  type?: string;
+}
+
+const { href, variant = "primary", as: Tag = "a", type } = Astro.props;
+---
+
+{
+  Tag === "a" ? (
+    <a href={href} class={`btn btn-${variant}`}>
+      <slot />
+    </a>
+  ) : (
+    <button class={`btn btn-${variant}`} type={type}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s var(--ease-out-expo);
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: white;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+</style>

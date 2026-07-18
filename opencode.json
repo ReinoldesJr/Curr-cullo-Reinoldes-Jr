@@ -1,0 +1,241 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "instructions": [
+    "AGENTS.md"
+  ],
+
+  "permission": {
+    "edit": "allow",
+    "bash": {
+      "*": "allow",
+      "git push origin main*": "deny",
+      "git push origin master*": "deny",
+      "git push origin develop*": "deny",
+      "git push --force*": "deny",
+      "git merge main*": "deny",
+      "rm -rf /*": "deny",
+      "rm -rf .*": "deny",
+      "DROP DATABASE*": "deny",
+      "drop database*": "deny",
+      "kubectl * --context=prod*": "deny",
+      "terraform apply*": "ask"
+    },
+    "webfetch": "allow",
+    "websearch": "allow"
+  },
+
+  "agent": {
+    "orquestrador": {
+      "description": "Agente primário que coordena o fluxo entre os demais agentes, recebe o INTENT do usuário e garante que pré-condições e gates sejam respeitados",
+      "mode": "primary",
+      "model": "minimax/minimax-m2.7",
+      "prompt": "{file:./prompts/orquestrador.md}",
+      "temperature": 0.1,
+      "color": "#8B5CF6",
+      "permission": {
+        "edit": "deny",
+        "bash": {
+          "*": "ask",
+          "git status*": "allow",
+          "git log*": "allow",
+          "git branch*": "allow",
+          "git diff*": "allow",
+          "grep *": "allow",
+          "find *": "allow",
+          "cat *": "allow",
+          "ls *": "allow",
+          "wc *": "allow"
+        },
+        "task": {
+          "*": "allow"
+        }
+      }
+    },
+
+    "refina-user-stories": {
+      "description": "Refina o INTENT do usuário em user stories com critérios de aceitação INVEST + Given/When/Then, sem escrever código",
+      "mode": "subagent",
+      "model": "google/gemma-4-31b-it",
+      "prompt": "{file:./.opencode/agents/refina-user-stories.md}",
+      "temperature": 0.2,
+      "color": "#10B981",
+      "tools": {
+        "write": false,
+        "edit": false
+      },
+      "permission": {
+        "bash": {
+          "*": "deny",
+          "cat *": "allow",
+          "grep *": "allow",
+          "find *": "allow",
+          "ls *": "allow"
+        }
+      }
+    },
+
+    "desenvolve": {
+      "description": "Implementa código a partir das user stories refinadas, seguindo TDD e convenções do projeto",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-20250514",
+      "prompt": "{file:./.opencode/agents/desenvolve.md}",
+      "temperature": 0.3,
+      "color": "#F97316",
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "*": "allow",
+          "git push*": "deny",
+          "rm -rf*": "deny",
+          "DROP *": "deny"
+        }
+      }
+    },
+
+    "testa": {
+      "description": "Executa suites de teste (unit, integration, contract), valida cobertura e reporta falhas de forma acionável",
+      "mode": "subagent",
+      "model": "minimax/minimax-m2.7",
+      "prompt": "{file:./.opencode/agents/testa.md}",
+      "temperature": 0.1,
+      "color": "#3B82F6",
+      "tools": {
+        "write": false,
+        "edit": false
+      },
+      "permission": {
+        "bash": {
+          "*": "deny",
+          "pytest *": "allow",
+          "python -m pytest*": "allow",
+          "npm test*": "allow",
+          "npm run test*": "allow",
+          "npx vitest*": "allow",
+          "npx jest*": "allow",
+          "go test*": "allow",
+          "cargo test*": "allow",
+          "mvn test*": "allow",
+          "gradle test*": "allow",
+          "grep *": "allow",
+          "find *": "allow",
+          "cat *": "allow",
+          "ls *": "allow"
+        }
+      }
+    },
+
+    "explora-vulnerabilidades": {
+      "description": "Análise ofensiva: varredura SAST, DAST, auditoria de dependências e correlação com CVEs recentes",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-20250514",
+      "prompt": "{file:./.opencode/agents/explora-vulnerabilidades.md}",
+      "temperature": 0.1,
+      "color": "#DC2626",
+      "tools": {
+        "write": false,
+        "edit": false
+      },
+      "permission": {
+        "bash": {
+          "*": "deny",
+          "grep *": "allow",
+          "find *": "allow",
+          "cat *": "allow",
+          "ls *": "allow",
+          "npm audit*": "allow",
+          "pip audit*": "allow",
+          "safety check*": "allow",
+          "bandit *": "allow",
+          "semgrep *": "allow",
+          "trivy *": "allow",
+          "nuclei *": "allow",
+          "docker scout*": "allow",
+          "pip list*": "allow",
+          "npm list*": "allow"
+        },
+        "webfetch": "allow",
+        "websearch": "allow"
+      }
+    },
+
+    "fix": {
+      "description": "Recebe relatório de vulnerabilidades e aplica correções mínimas, preservando testes verdes. Loopa de volta para @testa após cada correção",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-20250514",
+      "prompt": "{file:./.opencode/agents/fix.md}",
+      "temperature": 0.2,
+      "color": "#EC4899",
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "*": "allow",
+          "git push*": "deny",
+          "rm -rf*": "deny",
+          "DROP *": "deny"
+        }
+      }
+    },
+
+    "knowledge-keeper": {
+      "description": "Agente de observabilidade: mantém o ledger de modificações, atualiza documentação, registra uso de tokens e custos de operação",
+      "mode": "subagent",
+      "model": "google/gemma-4-31b-it",
+      "prompt": "{file:./.opencode/agents/knowledge-keeper.md}",
+      "temperature": 0.1,
+      "color": "#EAB308",
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "*": "deny",
+          "git log*": "allow",
+          "git diff*": "allow",
+          "git status*": "allow",
+          "cat *": "allow",
+          "grep *": "allow",
+          "find *": "allow",
+          "ls *": "allow",
+          "wc *": "allow",
+          "date *": "allow"
+        }
+      }
+    },
+
+    "deploy-dev": {
+      "description": "Executa deploy APENAS para o ambiente de desenvolvimento, jamais produção ou staging sem autorização humana",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-20250514",
+      "prompt": "{file:./.opencode/agents/deploy-dev.md}",
+      "temperature": 0.0,
+      "color": "#0EA5E9",
+      "tools": {
+        "write": false,
+        "edit": false
+      },
+      "permission": {
+        "bash": {
+          "*": "deny",
+          "git status*": "allow",
+          "git log*": "allow",
+          "git branch*": "allow",
+          "git tag*": "ask",
+          "git push origin dev*": "allow",
+          "git push origin develop*": "deny",
+          "docker build*": "allow",
+          "docker tag*": "allow",
+          "docker push *:dev*": "allow",
+          "docker push *:latest*": "deny",
+          "docker push *:prod*": "deny",
+          "kubectl apply --context=dev*": "allow",
+          "kubectl apply --context=prod*": "deny",
+          "kubectl apply --context=staging*": "deny",
+          "terraform workspace select dev*": "allow",
+          "terraform plan*": "allow",
+          "terraform apply*": "ask",
+          "helm upgrade * --namespace dev*": "allow",
+          "helm upgrade * --namespace prod*": "deny"
+        }
+      }
+    }
+  }
+}

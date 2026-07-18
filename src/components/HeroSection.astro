@@ -1,0 +1,162 @@
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-prompt">
+      <span class="prompt-symbol">$</span>
+      <span class="prompt-text">./build --portfolio</span>
+      <span class="prompt-cursor">▍</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="hl-comment">// A primeira</span><br />
+      <span class="gradient-text">impressão</span>
+      <span class="hl-green">que vende</span>
+    </h1>
+    <p class="hero-sub">
+      <span class="hl-comment">/* Sites profissionais que transformam visitantes em clientes */</span><br />
+      Landing pages, cardápios digitais e sistemas de agendamento.
+    </p>
+    <div class="hero-actions">
+      <a href="/servicos" class="btn-code btn-code-primary">
+        Ver serviços →
+      </a>
+      <a href="/sobre" class="btn-code btn-code-ghost">
+        Solicitar orçamento
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 160px 0 100px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    animation: heroIn 1s var(--ease-out-expo) forwards;
+  }
+
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-prompt {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.8125rem;
+    margin-bottom: var(--space-xl);
+    animation: promptIn 0.8s var(--ease-out-expo) 0.2s both;
+  }
+
+  @keyframes promptIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .prompt-symbol { color: var(--green); }
+  .prompt-text { color: var(--ink-muted); }
+  .prompt-cursor {
+    color: var(--green);
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .hl-green { color: var(--green); }
+  .hl-comment { color: var(--ink-dim); }
+
+  .hero-title {
+    font-size: var(--text-display);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    max-width: 800px;
+    animation: titleIn 0.8s var(--ease-out-expo) 0.4s both;
+  }
+
+  @keyframes titleIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-sub {
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+    max-width: 600px;
+    line-height: 1.8;
+    margin-top: var(--space-xl);
+    animation: subIn 0.8s var(--ease-out-expo) 0.6s both;
+  }
+
+  @keyframes subIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-2xl);
+    flex-wrap: wrap;
+    animation: actionsIn 0.8s var(--ease-out-expo) 0.8s both;
+  }
+
+  @keyframes actionsIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .btn-code {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 14px 28px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s var(--ease-out-expo);
+  }
+
+  .btn-code:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  .btn-code-primary {
+    background: var(--blue);
+    color: white;
+    box-shadow: 0 4px 20px var(--blue-dim);
+  }
+
+  .btn-code-primary:hover {
+    background: var(--blue-deep);
+    transform: translateY(-2px);
+  }
+
+  .btn-code-ghost {
+    background: transparent;
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+  }
+
+  .btn-code-ghost:hover {
+    border-color: var(--green);
+    color: var(--green);
+  }
+</style>

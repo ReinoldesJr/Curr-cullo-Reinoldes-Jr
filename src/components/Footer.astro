@@ -1,0 +1,121 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">[ReinoldesJr]</a>
+        <p class="footer-tagline">// A primeira impressão que vende.</p>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-col">
+          <span class="footer-heading">// Páginas</span>
+          <ul role="list">
+            <li><a href="/">~/inicio</a></li>
+            <li><a href="/servicos">~/servicos</a></li>
+            <li><a href="/portfolio">~/portfolio</a></li>
+            <li><a href="/projetos">~/projetos</a></li>
+            <li><a href="/sobre">~/sobre</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <span class="footer-heading">// Serviços</span>
+          <ul role="list">
+            <li><a href="/servicos">landing-pages</a></li>
+            <li><a href="/servicos">cardapios-digitais</a></li>
+            <li><a href="/servicos">agendamento-online</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <span class="footer-heading">// Contato</span>
+          <ul role="list">
+            <li><a href="mailto:contato@reinoldesjr.dev">contato@reinoldesjr.dev</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <p><span class="bar-comment">//</span> &copy; {new Date().getFullYear()} ReinoldesJr. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border);
+    padding: var(--space-4xl) 0 0;
+    margin-top: var(--space-4xl);
+  }
+
+  .footer-main {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
+    flex-wrap: wrap;
+  }
+
+  .footer-logo {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: var(--space-sm);
+    display: inline-block;
+  }
+
+  .footer-tagline {
+    color: var(--ink-dim);
+    font-size: 0.8125rem;
+    max-width: 240px;
+  }
+
+  .footer-nav {
+    display: flex;
+    gap: var(--space-3xl);
+    flex-wrap: wrap;
+  }
+
+  .footer-heading {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--ink-dim);
+    margin-bottom: var(--space-lg);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .footer-col a {
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+    transition: color 0.3s var(--ease-out-expo);
+  }
+
+  .footer-col a:hover,
+  .footer-col a:focus-visible {
+    color: var(--blue);
+  }
+
+  .footer-bar {
+    border-top: 1px solid var(--border);
+    padding: var(--space-lg) 0;
+    text-align: center;
+    color: var(--ink-dim);
+    font-size: 0.75rem;
+  }
+
+  .bar-comment { color: var(--ink-dim); }
+
+  @media (max-width: 768px) {
+    .footer-main {
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+    .footer-nav {
+      gap: var(--space-2xl);
+    }
+  }
+</style>

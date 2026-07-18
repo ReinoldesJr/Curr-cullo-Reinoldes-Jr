@@ -1,0 +1,163 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroSection from "../components/HeroSection.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import ScrollReveal from "../components/ScrollReveal.astro";
+
+---
+
+<BaseLayout title="Início" description="Criação de sites profissionais para pequenos negócios. Landing pages, cardápios digitais e agendamento online.">
+  <HeroSection />
+
+  <section class="services section-padding">
+    <div class="container">
+      <div class="services-intro">
+        <ScrollReveal>
+          <span class="services-comment">// Serviços disponíveis</span>
+          <h2 class="services-title">O que eu <span class="gradient-text-accent">faço</span></h2>
+          <p class="services-desc">Soluções web profissionais sob medida para seu negócio crescer.</p>
+        </ScrollReveal>
+      </div>
+      <div class="services-grid">
+        <ScrollReveal delay={80}>
+          <ServiceCard title="Landing Pages" description="Páginas de alta conversão, design responsivo e SEO otimizado." icon="🚀" color="blue" />
+        </ScrollReveal>
+        <ScrollReveal delay={160}>
+          <ServiceCard title="Cardápios Digitais" description="Cardápios online interativos com QR Code e atualização fácil." icon="📱" color="green" />
+        </ScrollReveal>
+        <ScrollReveal delay={240}>
+          <ServiceCard title="Agendamento Online" description="Sistemas de agendamento com gestão de horários e notificações." icon="📅" color="purple" />
+        </ScrollReveal>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <ScrollReveal>
+        <div class="cta-card">
+          <div class="cta-glow"></div>
+          <span class="cta-comment">// Vamos trabalhar juntos</span>
+          <h2 class="cta-title">Pronto para ter uma presença digital profissional?</h2>
+          <p class="cta-text">Seu negócio merece um site que cause a primeira impressão certa.</p>
+          <a href="/sobre" class="cta-btn">Solicitar orçamento →</a>
+        </div>
+      </ScrollReveal>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .services {
+    padding-top: var(--space-4xl);
+  }
+
+  .services-intro {
+    margin-bottom: var(--space-3xl);
+  }
+
+  .services-comment {
+    display: block;
+    color: var(--ink-dim);
+    font-size: 0.8125rem;
+    margin-bottom: var(--space-md);
+  }
+
+  .services-title {
+    font-size: var(--text-headline);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: var(--space-md);
+  }
+
+  .services-desc {
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+    max-width: 520px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .cta-section {
+    padding: var(--space-4xl) 0 var(--space-5xl);
+  }
+
+  .cta-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-4xl) var(--space-2xl);
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .cta-glow {
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background: var(--purple);
+    filter: blur(100px);
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  .cta-comment {
+    display: block;
+    color: var(--ink-dim);
+    font-size: 0.8125rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .cta-title {
+    font-size: var(--text-headline);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: var(--space-md);
+    line-height: 1.2;
+  }
+
+  .cta-text {
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+    margin-bottom: var(--space-2xl);
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 28px;
+    background: var(--purple);
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s var(--ease-out-expo);
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+
+  .cta-btn:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 3px;
+  }
+</style>

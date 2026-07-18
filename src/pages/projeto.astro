@@ -1,0 +1,154 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ScrollReveal from "../components/ScrollReveal.astro";
+
+---
+
+<BaseLayout title="Projeto" description="Detalhes do projeto.">
+  <section class="page-hero">
+    <div class="container">
+      <ScrollReveal>
+        <a href="/portfolio" class="back-link">← voltar ao portfólio</a>
+        <span class="page-comment">// Detalhes do projeto</span>
+        <h1 class="page-title" id="project-title">Carregando...</h1>
+      </ScrollReveal>
+    </div>
+  </section>
+
+  <section class="project-detail">
+    <div class="container" id="project-content">
+      <div class="loading">Carregando projeto...</div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<script>
+  const STORAGE_KEY = "portfolio-items";
+  const params = new URL(window.location.href).searchParams;
+  const id = params.get("id");
+
+  const titleEl = document.getElementById("project-title");
+  const contentEl = document.getElementById("project-content");
+
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function loadProject() {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      const items = stored ? JSON.parse(stored) : [];
+      const project = items.find((i) => i.id === id);
+
+      if (!project) {
+        titleEl.textContent = "Projeto não encontrado";
+        contentEl.innerHTML = `
+          <div class="not-found">
+            <span class="not-found-icon">∅</span>
+            <p>Projeto não encontrado ou foi removido.</p>
+            <a href="/portfolio" class="back-link">← voltar ao portfólio</a>
+          </div>
+        `;
+        return;
+      }
+
+      titleEl.textContent = project.title;
+
+      contentEl.innerHTML = `
+        <div class="project-card">
+          <div class="project-image">
+            <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}" loading="lazy" />
+            <span class="project-tag">${escapeHtml(project.category)}</span>
+          </div>
+          <div class="project-info">
+            <h2 class="project-name">${escapeHtml(project.title)}</h2>
+            <p class="project-category">${escapeHtml(project.category)}</p>
+            <p class="project-resumo">${escapeHtml(project.resumo || "")}</p>
+            <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener" class="project-visit">
+              visitar site →
+            </a>
+          </div>
+        </div>
+      `;
+    } catch {
+      titleEl.textContent = "Erro ao carregar";
+      contentEl.innerHTML = `<p>Não foi possível carregar o projeto.</p>`;
+    }
+  }
+
+  loadProject();
+</script>
+
+<style is:global>
+  .page-hero { padding: 160px 0 80px; }
+  .back-link { display: inline-block; color: var(--blue); font-size: 0.8125rem; margin-bottom: var(--space-md); }
+  .back-link:hover { text-decoration: underline; }
+  .page-comment { display: block; color: var(--ink-dim); font-size: 0.8125rem; margin-bottom: var(--space-md); }
+  .page-title { font-size: var(--text-display); font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+
+  .project-detail { padding: 0 0 var(--space-4xl); }
+
+  .project-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xl);
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2xl);
+  }
+
+  .project-image {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+  }
+  .project-image img { width: 100%; height: 100%; object-fit: cover; }
+  .project-tag {
+    position: absolute;
+    bottom: var(--space-sm);
+    left: var(--space-sm);
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    color: var(--ink);
+    padding: 4px 10px;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+  }
+
+  .project-info { display: flex; flex-direction: column; gap: var(--space-lg); }
+  .project-name { font-size: var(--text-headline); font-weight: 700; color: var(--ink); }
+  .project-category { color: var(--ink-dim); font-size: 0.8125rem; }
+  .project-resumo { color: var(--ink-muted); font-size: 0.875rem; line-height: 1.8; }
+  .project-visit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 24px;
+    background: var(--blue);
+    color: white;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    width: fit-content;
+    transition: all 0.3s var(--ease-out-expo);
+  }
+  .project-visit:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+  .not-found { text-align: center; padding: var(--space-4xl); }
+  .not-found-icon { display: block; font-size: 2rem; color: var(--ink-dim); margin-bottom: var(--space-md); }
+  .not-found p { color: var(--ink-muted); margin-bottom: var(--space-lg); }
+  .loading { text-align: center; padding: var(--space-4xl); color: var(--ink-dim); }
+
+  @media (max-width: 768px) {
+    .project-card { grid-template-columns: 1fr; gap: var(--space-xl); }
+  }
+</style>

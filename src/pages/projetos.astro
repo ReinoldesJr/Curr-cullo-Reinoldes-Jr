@@ -1,0 +1,206 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ScrollReveal from "../components/ScrollReveal.astro";
+
+---
+
+<BaseLayout title="Projetos" description="Projetos desenvolvidos.">
+  <section class="page-hero">
+    <div class="container">
+      <ScrollReveal>
+        <span class="page-comment">// Projetos realizados</span>
+        <h1 class="page-title">Projetos</h1>
+        <p class="page-sub">Projetos criados sob medida para cada cliente.</p>
+      </ScrollReveal>
+    </div>
+  </section>
+
+  <section class="projects-list">
+    <div class="container" id="projects-container">
+      <div class="loading">Carregando projetos...</div>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="container">
+      <ScrollReveal>
+        <div class="more-card">
+          <div class="more-glow"></div>
+          <span class="more-comment">// Próximo projeto</span>
+          <h2 class="more-title">Seu projeto pode ser o próximo</h2>
+          <p class="more-text">Vou entender suas necessidades e criar uma solução sob medida.</p>
+          <a href="/sobre" class="more-cta">iniciar conversa →</a>
+        </div>
+      </ScrollReveal>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<script>
+  const STORAGE_KEY = "portfolio-items";
+  const container = document.getElementById("projects-container");
+
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function loadProjects() {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      const items = stored ? JSON.parse(stored) : [];
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="empty-projects">
+            <p>Nenhum projeto cadastrado ainda.</p>
+            <a href="/portfolio" class="empty-link">ir para o portfólio →</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map((p, i) => `
+        <article class="project" style="animation: fadeIn 0.3s var(--ease-out-expo) ${i * 150}ms both">
+          <div class="project-image">
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" />
+            <span class="project-tag">${escapeHtml(p.category)}</span>
+          </div>
+          <div class="project-content">
+              <div class="project-meta">
+                <span class="project-lang">.json</span>
+                <span class="project-id">id: ${String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <h2 class="project-title">${escapeHtml(p.title)}</h2>
+              <p class="project-desc">${escapeHtml(p.resumo || "")}</p>
+              <div class="project-actions">
+                <a href="/projeto?id=${p.id}" class="project-detail-link">ver detalhes →</a>
+                <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" class="project-visit-link">visitar site ↗</a>
+              </div>
+            </div>
+          </article>
+        `).join("");
+    } catch {
+      container.innerHTML = `<p>Erro ao carregar projetos.</p>`;
+    }
+  }
+
+  loadProjects();
+</script>
+
+<style is:global>
+  .page-hero { padding: 160px 0 80px; }
+  .page-comment { display: block; color: var(--ink-dim); font-size: 0.8125rem; margin-bottom: var(--space-md); }
+  .page-title { font-size: var(--text-display); font-weight: 700; color: var(--ink); letter-spacing: -0.02em; margin-bottom: var(--space-md); }
+  .page-sub { font-size: 0.9375rem; color: var(--ink-muted); max-width: 560px; line-height: 1.8; }
+
+  .projects-list { padding: 0 0 var(--space-4xl); }
+
+  .project {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xl);
+    padding: var(--space-3xl) 0;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .project:last-child { border-bottom: none; }
+
+  .project-image {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+  }
+  .project-image img { width: 100%; height: 100%; object-fit: cover; }
+  .project-tag {
+    position: absolute;
+    bottom: var(--space-sm);
+    left: var(--space-sm);
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    color: var(--ink);
+    padding: 4px 10px;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+  }
+
+  .project-content { display: flex; flex-direction: column; gap: var(--space-md); }
+  .project-meta { display: flex; gap: var(--space-lg); font-size: 0.75rem; }
+  .project-lang { color: var(--green); }
+  .project-id { color: var(--ink-dim); }
+  .project-title { font-size: var(--text-headline); font-weight: 700; color: var(--ink); }
+  .project-desc { color: var(--ink-muted); font-size: 0.875rem; line-height: 1.8; }
+  .project-actions { display: flex; gap: var(--space-lg); flex-wrap: wrap; }
+  .project-detail-link {
+    color: var(--blue);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: gap 0.3s var(--ease-out-expo);
+  }
+  .project-visit-link {
+    color: var(--ink-dim);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: color 0.3s var(--ease-out-expo);
+  }
+  .project-visit-link:hover { color: var(--green); }
+
+  .more { padding: var(--space-4xl) 0; }
+  .more-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-4xl) var(--space-2xl);
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .more-glow {
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: var(--purple);
+    filter: blur(100px);
+    opacity: 0.06;
+    pointer-events: none;
+  }
+  .more-comment { display: block; color: var(--ink-dim); font-size: 0.8125rem; margin-bottom: var(--space-lg); }
+  .more-title { font-size: var(--text-headline); font-weight: 700; color: var(--ink); margin-bottom: var(--space-md); }
+  .more-text { color: var(--ink-muted); font-size: 0.9375rem; margin-bottom: var(--space-xl); }
+  .more-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 24px;
+    background: var(--purple);
+    color: white;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s var(--ease-out-expo);
+  }
+  .more-cta:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  .more-cta:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+
+  .loading, .empty-projects { text-align: center; padding: var(--space-4xl); color: var(--ink-dim); }
+  .empty-link { color: var(--blue); font-size: 0.875rem; display: inline-block; margin-top: var(--space-md); }
+
+  @media (max-width: 768px) {
+    .project { grid-template-columns: 1fr; gap: var(--space-xl); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>

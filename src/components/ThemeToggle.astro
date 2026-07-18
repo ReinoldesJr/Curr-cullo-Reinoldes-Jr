@@ -1,0 +1,79 @@
+<button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema">
+  <span class="toggle-display" id="toggle-display">
+    <span class="toggle-icon" id="toggle-icon">☾</span>
+  </span>
+</button>
+
+<script>
+  const toggle = document.getElementById("theme-toggle");
+  const icon = document.getElementById("toggle-icon");
+
+  function getTheme() {
+    return localStorage.getItem("theme") || "system";
+  }
+
+  function setTheme(mode) {
+    const resolved = mode === "system"
+      ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+      : mode;
+    document.documentElement.setAttribute("data-theme", resolved);
+    localStorage.setItem("theme", mode);
+    updateIcon(mode);
+  }
+
+  function updateIcon(mode) {
+    if (mode === "light") icon.textContent = "☀";
+    else if (mode === "dark") icon.textContent = "☾";
+    else icon.textContent = "⚙";
+  }
+
+  toggle?.addEventListener("click", () => {
+    const current = getTheme();
+    const next = current === "system" ? "light" : current === "light" ? "dark" : "system";
+    setTheme(next);
+  });
+
+  updateIcon(getTheme());
+
+  window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+    if (getTheme() === "system") {
+      setTheme("system");
+    }
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out-expo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    line-height: 1;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--green);
+    background: var(--green-dim);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  .toggle-icon {
+    display: block;
+    color: var(--amber);
+    transition: transform 0.3s var(--ease-out-expo);
+  }
+
+  .theme-toggle:hover .toggle-icon {
+    transform: scale(1.2);
+  }
+</style>

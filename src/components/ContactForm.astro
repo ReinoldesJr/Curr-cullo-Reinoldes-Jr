@@ -1,0 +1,187 @@
+<section class="contact" id="contato">
+  <div class="container">
+    <div class="contact-header">
+      <span class="contact-comment">// Contato</span>
+      <h2 class="contact-title">Vamos conversar?</h2>
+      <p class="contact-sub">Mande uma mensagem e eu respondo em até 24 horas.</p>
+    </div>
+    <form class="contact-form" id="contact-form" data-netlify="true">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nome" class="form-label">nome</label>
+          <div class="input-wrap">
+            <span class="input-prompt">$</span>
+            <input type="text" id="nome" name="nome" required class="form-input" placeholder="Seu nome" autocomplete="name" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email" class="form-label">email</label>
+          <div class="input-wrap">
+            <span class="input-prompt">$</span>
+            <input type="email" id="email" name="email" required class="form-input" placeholder="seu@email.com" autocomplete="email" />
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="mensagem" class="form-label">mensagem</label>
+        <div class="input-wrap textarea-wrap">
+          <span class="input-prompt">$</span>
+          <textarea id="mensagem" name="mensagem" required class="form-input form-textarea" placeholder="Me conte sobre seu projeto..." rows="5"></textarea>
+        </div>
+      </div>
+      <button type="submit" class="form-btn">
+        enviar mensagem →
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("contact-form");
+  form?.addEventListener("submit", () => {
+    const btn = form.querySelector(".form-btn");
+    btn.textContent = "enviando...";
+    btn.setAttribute("disabled", "");
+  });
+</script>
+
+<style>
+  .contact {
+    padding: var(--space-5xl) 0;
+  }
+
+  .contact-header {
+    margin-bottom: var(--space-3xl);
+  }
+
+  .contact-comment {
+    display: block;
+    color: var(--ink-dim);
+    font-size: 0.8125rem;
+    margin-bottom: var(--space-md);
+  }
+
+  .contact-title {
+    font-size: var(--text-headline);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: var(--space-sm);
+  }
+
+  .contact-sub {
+    color: var(--ink-muted);
+    max-width: 480px;
+    font-size: 0.9375rem;
+    line-height: 1.8;
+  }
+
+  .contact-form {
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .form-label {
+    font-size: 0.75rem;
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  .input-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    transition: border-color 0.3s var(--ease-out-expo);
+  }
+
+  .input-wrap:focus-within {
+    border-color: var(--blue);
+  }
+
+  .input-prompt {
+    color: var(--green);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    flex-shrink: 0;
+  }
+
+  .textarea-wrap .input-prompt {
+    line-height: 1.5;
+  }
+
+  .form-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-family: inherit;
+    outline: none;
+    line-height: 1.5;
+  }
+
+  .form-input::placeholder {
+    color: var(--ink-dim);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .form-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 24px;
+    background: var(--blue);
+    color: white;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    width: fit-content;
+    transition: all 0.3s var(--ease-out-expo);
+    font-family: inherit;
+  }
+
+  .form-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+
+  .form-btn:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  .form-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  @media (max-width: 480px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

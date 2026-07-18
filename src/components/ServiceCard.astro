@@ -1,0 +1,121 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  icon: string;
+  color?: "blue" | "green" | "purple";
+}
+
+const { title, description, icon, color = "blue" } = Astro.props;
+const accentVar = `var(--${color})`;
+const dimVar = `var(--${color}-dim)`;
+---
+
+<article class="card" style={`--card-accent: ${accentVar}; --card-dim: ${dimVar}`}>
+  <div class="card-line"></div>
+  <div class="card-header">
+    <span class="card-icon">{icon}</span>
+    <span class="card-lang">.{color}</span>
+  </div>
+  <h3 class="card-title">{title}</h3>
+  <p class="card-desc">{description}</p>
+  <a href="/servicos" class="card-link">
+    <span class="link-arrow">→</span> ver mais
+  </a>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2xl);
+    transition: all 0.3s var(--ease-out-expo);
+    overflow: hidden;
+    height: 100%;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--card-accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s var(--ease-out-expo);
+  }
+
+  .card:hover::before {
+    transform: scaleY(1);
+  }
+
+  .card:hover {
+    border-color: var(--card-accent);
+    background: var(--bg-card-hover);
+    transform: translateY(-4px);
+  }
+
+  .card:focus-within {
+    border-color: var(--card-accent);
+  }
+
+  .card-line {
+    margin-bottom: var(--space-lg);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .card-icon {
+    font-size: 1.25rem;
+  }
+
+  .card-lang {
+    font-size: 0.75rem;
+    color: var(--ink-dim);
+    font-weight: 500;
+  }
+
+  .card-title {
+    font-size: var(--text-title);
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: var(--space-sm);
+  }
+
+  .card-desc {
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    margin-bottom: var(--space-lg);
+    flex: 1;
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--card-accent);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: gap 0.2s var(--ease-out-expo);
+  }
+
+  .card-link:hover {
+    gap: 10px;
+  }
+
+  .link-arrow {
+    font-size: 1rem;
+  }
+</style>

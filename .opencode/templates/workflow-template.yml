@@ -1,0 +1,13 @@
+# Workflow: [Name]
+# Description: [Brief description]
+
+steps:
+  - name: step-1
+    agent: [agent-name]
+    input: [input-context]
+    output: [output-artifact]
+
+  - name: step-2
+    agent: [agent-name]
+    input: [input-context]
+    output: [output-artifact]

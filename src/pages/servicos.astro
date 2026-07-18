@@ -1,0 +1,202 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ScrollReveal from "../components/ScrollReveal.astro";
+import ContactForm from "../components/ContactForm.astro";
+
+const services = [
+  {
+    title: "Landing Pages",
+    icon: "🚀",
+    color: "blue",
+    description: "Páginas de alta conversão para divulgar seu produto, serviço ou campanha. Design responsivo, otimizado para SEO e focado em resultados.",
+    features: ["Design responsivo", "Otimização SEO", "Formulário de contato", "Integração com redes sociais", "Hospedagem incluída"],
+    price: "R$ 497",
+  },
+  {
+    title: "Cardápios Digitais",
+    icon: "📱",
+    color: "green",
+    description: "Cardápios online interativos para restaurantes, lanchonetes e food trucks. Atualização em tempo real e acesso por QR Code.",
+    features: ["QR Code para mesas", "Fotos dos pratos", "Atualização instantânea", "Categorias personalizadas", "Versão multilíngue"],
+    price: "R$ 297",
+  },
+  {
+    title: "Sistema de Agendamento",
+    icon: "📅",
+    color: "purple",
+    description: "Agendamento online para salões, clínicas e profissionais autônomos. Gestão de horários e notificações automáticas.",
+    features: ["Calendário integrado", "Notificações automáticas", "Cancelamento online", "Painel administrativo", "Relatórios básicos"],
+    price: "R$ 697",
+  },
+];
+---
+
+<BaseLayout title="Serviços" description="Landing pages, cardápios digitais e sistemas de agendamento para pequenos negócios.">
+  <section class="page-hero">
+    <div class="container">
+      <ScrollReveal>
+        <span class="page-comment">// O que ofereço</span>
+        <h1 class="page-title">Serviços</h1>
+        <p class="page-sub">Soluções web profissionais para pequenos negócios. Cada projeto é feito sob medida.</p>
+      </ScrollReveal>
+    </div>
+  </section>
+
+  <section class="details">
+    <div class="container">
+      {services.map((s, i) => (
+        <ScrollReveal delay={i * 150}>
+          <article class="detail-card" style={`--card-accent: var(--${s.color})`}>
+            <div class="detail-content">
+              <span class="detail-tag">.{s.color}</span>
+              <h2 class="detail-title">{s.title}</h2>
+              <p class="detail-desc">{s.description}</p>
+              <div class="detail-features">
+                {s.features.map((f) => (
+                  <div class="feature">
+                    <span class="feature-bullet">◆</span>
+                    <span>{f}</span>
+                  </div>
+                ))}
+              </div>
+              <div class="detail-price">
+                <span class="price-label">a partir de</span>
+                <span class="price-value">{s.price}</span>
+              </div>
+              <a href="/sobre" class="detail-cta">solicitar orçamento →</a>
+            </div>
+            <div class="detail-code" aria-hidden="true">
+              <div class="code-block">
+                <span class="code-comment">// {s.title}</span>
+                <span class="code-line"><span class="kw">const</span> <span class="fn">projeto</span> = <span class="kw">new</span> <span class="type">Projeto</span>({</span>
+                <span class="code-line indent">  tipo: <span class="str">"{s.title.toLowerCase()}"</span>,</span>
+                <span class="code-line indent">  preco: <span class="str">"{s.price}"</span>,</span>
+                <span class="code-line indent">  prazo: <span class="str">"7 dias"</span>,</span>
+                <span class="code-line indent">  qualidade: <span class="kw">true</span></span>
+                <span class="code-line">});</span>
+                <span class="code-line"><span class="fn">entrega</span>(projeto); <span class="comment">// ✅</span></span>
+              </div>
+            </div>
+          </article>
+        </ScrollReveal>
+      ))}
+    </div>
+  </section>
+
+  <ContactForm />
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 160px 0 80px; }
+  .page-comment { display: block; color: var(--ink-dim); font-size: 0.8125rem; margin-bottom: var(--space-md); }
+  .page-title { font-size: var(--text-display); font-weight: 700; color: var(--ink); letter-spacing: -0.02em; margin-bottom: var(--space-md); }
+  .page-sub { font-size: 0.9375rem; color: var(--ink-muted); max-width: 560px; line-height: 1.8; }
+
+  .details { padding: var(--space-4xl) 0; }
+
+  .detail-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xl);
+    padding: var(--space-3xl) 0;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .detail-card:last-child { border-bottom: none; }
+
+  .detail-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: var(--card-accent);
+    margin-bottom: var(--space-md);
+  }
+
+  .detail-title { font-size: var(--text-headline); font-weight: 700; color: var(--ink); margin-bottom: var(--space-md); }
+  .detail-desc { color: var(--ink-muted); line-height: 1.8; margin-bottom: var(--space-lg); max-width: 65ch; font-size: 0.875rem; }
+
+  .detail-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+  }
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+  }
+  .feature-bullet {
+    color: var(--card-accent);
+    font-size: 0.5rem;
+  }
+
+  .detail-price {
+    margin-bottom: var(--space-lg);
+  }
+  .price-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--ink-dim);
+  }
+  .price-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--card-accent);
+  }
+
+  .detail-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 24px;
+    background: var(--card-accent);
+    color: white;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s var(--ease-out-expo);
+  }
+  .detail-cta:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+  .detail-cta:focus-visible {
+    outline: 2px solid var(--card-accent);
+    outline-offset: 3px;
+  }
+
+  .detail-code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .code-block {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-xl) var(--space-lg);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+  .code-comment { color: var(--ink-dim); }
+  .code-line { color: var(--ink-muted); white-space: nowrap; }
+  .code-line.indent { padding-left: var(--space-lg); }
+  .kw { color: var(--purple); }
+  .fn { color: var(--blue); }
+  .type { color: var(--green); }
+  .str { color: var(--amber); }
+  .comment { color: var(--ink-dim); }
+
+  @media (max-width: 768px) {
+    .detail-card { grid-template-columns: 1fr; gap: var(--space-xl); }
+    .detail-features { grid-template-columns: 1fr; }
+    .code-block { display: none; }
+  }
+</style>
